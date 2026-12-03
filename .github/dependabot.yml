@@ -1,0 +1,12 @@
+# Dependabot version updates.
+# Docs: https://docs.github.com/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directory: "/"            # where pom.xml lives
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 10   # default is 5; we want a PR for every outdated library
+    labels:
+      - "dependencies"
+    # No "groups:" on purpose — one PR per dependency, which is what v1 of the risk scorer analyses.
